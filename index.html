@@ -129,6 +129,27 @@
     .hero-dot {
       transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
     }
+      @keyframes adminStaggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .admin-stagger {
+      opacity: 0;
+      animation: adminStaggerIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--stagger-delay, 0ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .admin-stagger {
+        opacity: 1 !important;
+        animation: none !important;
+      }
+    }
   </style>
   <link rel="icon" type="image/png" href="data:image/png;base64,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">
   <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -549,14 +570,14 @@
 
       <!-- Login View -->
       <div id="admin-login-view" class="p-6 sm:p-8 max-w-md w-full mx-auto">
-        <form id="admin-login-form" class="space-y-4">
+        <form id="admin-login-form" class="space-y-4 admin-stagger" style="--stagger-delay: 40ms">
           <div>
             <label for="admin-email" class="block text-xs font-medium text-ink-secondary mb-1.5">Email admin</label>
             <input id="admin-email" type="email" required placeholder="admin@kokinadessert.com" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cocoa/30">
           </div>
           <div>
             <label for="admin-password" class="block text-xs font-medium text-ink-secondary mb-1.5">Password</label>
-            <input id="admin-password" type="password" required placeholder="Masukkan password Supabase" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cocoa/30">
+            <input id="admin-password" type="password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-line text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cocoa/30">
           </div>
           <p id="admin-login-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
           <button id="admin-login-submit" type="submit" class="btn-press w-full py-2.5 rounded-lg bg-cocoa text-white hover:bg-cocoa-hover text-sm font-medium transition-colors">
@@ -567,15 +588,15 @@
 
       <!-- Dashboard View -->
       <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col min-h-0">
-        <div class="px-5 pt-3 bg-white border-b border-line flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <button type="button" data-admin-tab="menu" class="admin-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-cocoa text-ink whitespace-nowrap">
+        <div class="px-3 sm:px-5 pt-2.5 bg-white border-b border-line flex items-center gap-1 sm:gap-2 shrink-0">
+          <button type="button" data-admin-tab="menu" class="admin-tab-btn flex-1 sm:flex-none text-center px-2 sm:px-3.5 py-2 text-[11px] sm:text-sm font-medium border-b-2 border-cocoa text-ink whitespace-nowrap">
             Menu & Harga
           </button>
-          <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-ink-muted hover:text-ink whitespace-nowrap">
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn flex-1 sm:flex-none text-center px-2 sm:px-3.5 py-2 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-ink-muted hover:text-ink whitespace-nowrap">
             Kontak & Toko
           </button>
-          <button type="button" data-admin-tab="orders" class="admin-tab-btn px-3.5 py-2 text-xs sm:text-sm font-medium border-b-2 border-transparent text-ink-muted hover:text-ink whitespace-nowrap">
-            Pesanan Masuk
+          <button type="button" data-admin-tab="orders" class="admin-tab-btn flex-1 sm:flex-none text-center px-2 sm:px-3.5 py-2 text-[11px] sm:text-sm font-medium border-b-2 border-transparent text-ink-muted hover:text-ink whitespace-nowrap">
+            Pesanan
           </button>
         </div>
 
@@ -583,7 +604,7 @@
           <!-- Tab: Menu & Harga -->
           <div id="admin-tab-menu" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs text-ink-muted">Ubah harga, stok tersedia/habis, atau tambah varian baru. Perubahan langsung tersimpan ke Supabase.</p>
+              <p class="text-xs text-ink-muted">Ubah harga, stok tersedia/habis, atau tambah varian baru.</p>
               <button id="admin-add-item-btn" type="button" class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cocoa text-white hover:bg-cocoa-hover text-xs font-medium">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                 Tambah Produk
@@ -656,8 +677,27 @@
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-ink-secondary mb-1">Link Foto Produk (opsional — kosongkan untuk pakai foto bawaan)</label>
-                <input id="mf-img" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg bg-paper border border-line text-sm">
+                <label class="block text-[11px] font-medium text-ink-secondary mb-1.5">Foto Produk (pilih dari galeri / kamera)</label>
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-paper border border-line">
+                  <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface border border-line shrink-0 flex items-center justify-center">
+                    <img id="mf-img-preview" src="" alt="Preview foto produk" class="w-full h-full object-cover hidden">
+                    <i id="mf-img-placeholder" data-lucide="image" class="w-5 h-5 text-ink-muted"></i>
+                  </div>
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <label for="mf-img-file" class="btn-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-line hover:bg-surface text-xs font-medium text-ink cursor-pointer">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        Pilih dari galeri
+                      </label>
+                      <button id="mf-img-clear" type="button" class="hidden px-2.5 py-1.5 rounded-lg border border-red-200 text-xs font-medium text-red-700 hover:bg-red-50">
+                        Hapus foto
+                      </button>
+                    </div>
+                    <p id="mf-img-status" class="text-[11px] text-ink-muted truncate">Otomatis dikompres ringan (WebP) agar cepat dimuat.</p>
+                  </div>
+                  <input id="mf-img-file" type="file" accept="image/*" class="hidden">
+                  <input id="mf-img" type="hidden" value="">
+                </div>
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="submit" class="btn-press px-4 py-2 rounded-lg bg-cocoa text-white hover:bg-cocoa-hover text-xs font-medium">
@@ -672,7 +712,7 @@
           <!-- Tab: Kontak & Toko -->
           <div id="admin-tab-settings" class="hidden max-w-xl space-y-4">
             <p class="text-xs text-ink-muted">Perubahan nomor WhatsApp, link Instagram, dan jam operasional akan langsung diterapkan di seluruh halaman.</p>
-            <form id="admin-settings-form" class="bg-white border border-line rounded-xl p-4 space-y-3">
+            <form id="admin-settings-form" class="bg-white border border-line rounded-xl p-4 space-y-3 admin-stagger" style="--stagger-delay: 60ms">
               <div>
                 <label class="block text-xs font-medium text-ink-secondary mb-1">Nomor WhatsApp</label>
                 <input id="sf-wa" type="text" placeholder="085719123605" class="w-full px-3 py-2 rounded-lg bg-paper border border-line text-sm tabular">
@@ -1027,7 +1067,7 @@
     let modalQty = 1;
     let toastTimer = null;
     function loadMenuItems() {
-      return DEFAULT_MENU_ITEMS.map(item => ({ ...item, tags: [...(item.tags || [])], isAvailable: true }));
+      return DEFAULT_MENU_ITEMS.map((item, idx) => ({ ...item, tags: [...(item.tags || [])], isAvailable: true, sortOrder: idx + 1 }));
     }
 
     function loadCart() {
@@ -1093,7 +1133,7 @@
         const cls = isActive
           ? 'bg-ink text-white border-ink'
           : 'bg-white text-ink-secondary border-line hover:text-ink hover:bg-surface';
-        return `<button type="button" data-cat="${cat}" class="cat-tab shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors duration-150 ${cls}">${cat}</button>`;
+        return `<button type="button" data-cat="${escHtml(cat)}" class="cat-tab shrink-0 px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors duration-150 ${cls}">${escHtml(cat)}</button>`;
       }).join('');
 
       container.querySelectorAll('.cat-tab').forEach(btn => {
@@ -1195,22 +1235,28 @@
 
       container.innerHTML = grouped.map((group, gIdx) => `
         <div class="p-5 sm:p-6 reveal" style="--reveal-delay: ${gIdx * 85}ms">
-          <h3 class="font-display font-bold text-base text-ink mb-3">${group.category}</h3>
+          <h3 class="font-display font-bold text-base text-ink mb-3">${escHtml(group.category)}</h3>
           <div class="divide-y divide-dashed divide-line">
-            ${group.items.map((item, iIdx) => `
+            ${group.items.map((item, iIdx) => {
+              const available = item.isAvailable !== false;
+              return `
               <div class="flex items-center justify-between gap-4 py-3 first:pt-1 last:pb-1 reveal" style="--reveal-delay: ${gIdx * 60 + iIdx * 45}ms">
                 <div class="min-w-0">
-                  <button type="button" data-id="${item.id}" class="pricelist-detail text-left font-medium text-sm text-ink hover:text-cocoa transition-colors truncate block">${item.name}</button>
-                  <p class="text-xs text-ink-muted mt-0.5">${item.size}${item.badge ? ' · ' + item.badge : ''}</p>
+                  <button type="button" data-id="${escHtml(item.id)}" class="pricelist-detail text-left font-medium text-sm ${available ? 'text-ink hover:text-cocoa' : 'text-ink-muted'} transition-colors truncate block">${escHtml(item.name)}</button>
+                  <p class="text-xs text-ink-muted mt-0.5">${escHtml(item.size)}${item.badge ? ' · ' + escHtml(item.badge) : ''}${available ? '' : ' · Habis'}</p>
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
-                  <span class="tabular font-medium text-sm text-ink">${formatRp(item.price)}</span>
-                  <button type="button" data-id="${item.id}" aria-label="Tambah ${item.name}" class="pricelist-add w-8 h-8 rounded-lg bg-surface border border-line hover:bg-cocoa hover:text-white hover:border-cocoa text-ink flex items-center justify-center transition-colors">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                  </button>
+                  <span class="tabular font-medium text-sm ${available ? 'text-ink' : 'text-ink-muted'}">${formatRp(item.price)}</span>
+                  ${available
+                    ? `<button type="button" data-id="${escHtml(item.id)}" aria-label="Tambah ${escHtml(item.name)}" class="pricelist-add w-8 h-8 rounded-lg bg-surface border border-line hover:bg-cocoa hover:text-white hover:border-cocoa text-ink flex items-center justify-center transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                      </button>`
+                    : `<span class="px-2 py-1 rounded-lg bg-surface border border-line text-[11px] font-medium text-ink-muted">Habis</span>`
+                  }
                 </div>
               </div>
-            `).join('')}
+            `;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -1251,7 +1297,11 @@
     }
 
     function buildOrderMessage() {
-      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const entries = Object.entries(cart).filter(([id, q]) => {
+        if (q <= 0) return false;
+        const found = MENU_ITEMS.find(i => i.id === id);
+        return found && found.isAvailable !== false;
+      });
       if (entries.length === 0) return 'Halo Kokina Dessert, saya mau tanya katalog menu hari ini.';
       const name = document.getElementById('order-name').value.trim();
       const note = document.getElementById('order-note').value.trim();
@@ -1280,7 +1330,11 @@
     }
 
     function renderCart() {
-      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const entries = Object.entries(cart).filter(([id, q]) => {
+        if (q <= 0) return false;
+        const found = MENU_ITEMS.find(i => i.id === id);
+        return found && found.isAvailable !== false;
+      });
       const totalItems = entries.reduce((sum, [, q]) => sum + q, 0);
       document.getElementById('cart-badge').textContent = totalItems;
 
@@ -1313,17 +1367,17 @@
         subtotal += lineTotal;
         return `
           <div class="bg-white rounded-xl p-3 border border-line flex gap-3 items-center">
-            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover bg-surface shrink-0">
+            <img src="${item.img}" alt="${escHtml(item.name)}" class="w-16 h-16 rounded-lg object-cover bg-surface shrink-0">
             <div class="flex-1 min-w-0">
-              <p class="font-medium text-sm text-ink truncate">${item.name}</p>
+              <p class="font-medium text-sm text-ink truncate">${escHtml(item.name)}</p>
               <p class="text-xs text-ink-muted tabular">${formatRp(item.price)} / item</p>
               <div class="flex items-center justify-between mt-2">
                 <div class="inline-flex items-center gap-1 bg-paper border border-line rounded-lg p-0.5">
-                  <button type="button" data-id="${id}" class="cart-minus w-6 h-6 rounded hover:bg-surface text-ink flex items-center justify-center">
+                  <button type="button" data-id="${escHtml(id)}" class="cart-minus w-6 h-6 rounded hover:bg-surface text-ink flex items-center justify-center">
                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                   </button>
                   <span class="tabular text-xs font-medium text-ink w-5 text-center">${qty}</span>
-                  <button type="button" data-id="${id}" class="cart-plus w-6 h-6 rounded hover:bg-surface text-ink flex items-center justify-center">
+                  <button type="button" data-id="${escHtml(id)}" class="cart-plus w-6 h-6 rounded hover:bg-surface text-ink flex items-center justify-center">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -1388,8 +1442,21 @@
       }
 
       document.getElementById('modal-tags').innerHTML = (item.tags || []).map(t =>
-        `<span class="px-2.5 py-1 rounded bg-white border border-line text-xs text-ink-secondary">${t}</span>`
+        `<span class="px-2.5 py-1 rounded bg-white border border-line text-xs text-ink-secondary">${escHtml(t)}</span>`
       ).join('');
+
+      const available = item.isAvailable !== false;
+      const modalAddBtn = document.getElementById('modal-add-btn');
+      const modalMinus = document.getElementById('modal-qty-minus');
+      const modalPlus = document.getElementById('modal-qty-plus');
+      if (modalAddBtn) {
+        modalAddBtn.disabled = !available;
+        modalAddBtn.textContent = available ? 'Tambah ke pesanan' : 'Habis';
+        modalAddBtn.classList.toggle('opacity-50', !available);
+        modalAddBtn.classList.toggle('cursor-not-allowed', !available);
+      }
+      if (modalMinus) modalMinus.disabled = !available;
+      if (modalPlus) modalPlus.disabled = !available;
 
       const modal = document.getElementById('detail-modal');
       modal.classList.remove('hidden');
@@ -1663,10 +1730,11 @@
           fullDesc: String(row.full_desc || ''),
           storage: String(row.storage || ''),
           tags: Array.isArray(row.tags) ? row.tags.map(String) : [],
-          img: (row.img_url && /^https?:\/\//i.test(row.img_url))
+          img: (row.img_url && (/^https?:\/\//i.test(row.img_url) || /^data:image\//i.test(row.img_url)))
             ? row.img_url
             : (DEFAULT_IMG_MAP[row.id] || FALLBACK_IMG),
-          isAvailable: row.is_available !== false
+          isAvailable: row.is_available !== false,
+          sortOrder: Number.isFinite(Number(row.sort_order)) ? Number(row.sort_order) : 10
         }));
 
         const uniqueCats = [...new Set(MENU_ITEMS.map(i => i.category))];
@@ -1686,7 +1754,11 @@
 
     function logOrderToSupabase() {
       if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey) return;
-      const entries = Object.entries(cart).filter(([, q]) => q > 0);
+      const entries = Object.entries(cart).filter(([id, q]) => {
+        if (q <= 0) return false;
+        const found = MENU_ITEMS.find(i => i.id === id);
+        return found && found.isAvailable !== false;
+      });
       if (entries.length === 0) return;
 
       const itemsPayload = [];
@@ -1827,10 +1899,15 @@
         emailInfo.textContent = `Login sebagai ${adminSession.user?.email || 'Admin'}`;
         renderAdminMenuList();
         fillAdminSettingsForm();
-        loadAdminOrders();
       } else {
         loginView.classList.remove('hidden');
         dashView.classList.add('hidden');
+        const lf = document.getElementById('admin-login-form');
+        if (lf) {
+          lf.classList.remove('admin-stagger');
+          void lf.offsetWidth;
+          lf.classList.add('admin-stagger');
+        }
         logoutBtn.classList.add('hidden');
         emailInfo.textContent = 'Login untuk mengelola menu, kontak, & pesanan';
       }
@@ -1848,6 +1925,15 @@
         const el = document.getElementById(`admin-tab-${t}`);
         if (el) el.classList.toggle('hidden', t !== tabName);
       });
+      if (tabName === 'menu') renderAdminMenuList();
+      if (tabName === 'settings') {
+        const sf = document.getElementById('admin-settings-form');
+        if (sf) {
+          sf.classList.remove('admin-stagger');
+          void sf.offsetWidth;
+          sf.classList.add('admin-stagger');
+        }
+      }
       if (tabName === 'orders') loadAdminOrders();
     }
 
@@ -1912,35 +1998,38 @@
       document.getElementById('mf-full').value = item ? item.fullDesc : '';
       document.getElementById('mf-storage').value = item ? item.storage : '';
       document.getElementById('mf-tags').value = item ? (item.tags || []).join(', ') : '';
-      document.getElementById('mf-img').value = (item && item.img && /^https?:\/\//i.test(item.img)) ? item.img : '';
+      const savedImg = (item && item.img && (/^https?:\/\//i.test(item.img) || /^data:image\//i.test(item.img))) ? item.img : '';
+      setMenuFormPreview(savedImg, item ? 'Foto saat ini terpasang.' : 'Otomatis dikompres ringan (WebP) agar cepat dimuat.');
 
-      form.classList.remove('hidden');
+      form.classList.remove('hidden'); form.classList.remove('admin-stagger'); void form.offsetWidth; form.classList.add('admin-stagger');
       form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function renderAdminMenuList() {
       const list = document.getElementById('admin-menu-list');
       if (!list) return;
-      list.innerHTML = MENU_ITEMS.map(item => {
+      list.innerHTML = MENU_ITEMS.map((item, idx) => {
         const available = item.isAvailable !== false;
         return `
-          <div class="bg-white border border-line rounded-xl p-3 flex items-center gap-3">
-            <img src="${item.img}" alt="${escHtml(item.name)}" class="w-12 h-12 rounded-lg object-cover bg-surface shrink-0 ${available ? '' : 'opacity-50'}">
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <p class="font-medium text-sm text-ink truncate">${escHtml(item.name)}</p>
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${available ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-surface text-ink-muted border-line'}">${available ? 'Tersedia' : 'Habis'}</span>
+          <div class="bg-white border border-line rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 admin-stagger" style="--stagger-delay: ${Math.min(idx, 10) * 55}ms">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <img src="${item.img}" alt="${escHtml(item.name)}" class="w-12 h-12 rounded-lg object-cover bg-surface shrink-0 ${available ? '' : 'opacity-50'}">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                  <p class="font-medium text-sm text-ink truncate">${escHtml(item.name)}</p>
+                  <span class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full border ${available ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-surface text-ink-muted border-line'}">${available ? 'Tersedia' : 'Habis'}</span>
+                </div>
+                <p class="text-xs text-ink-muted tabular truncate mt-0.5">${escHtml(item.category)} · ${formatRp(item.price)}</p>
               </div>
-              <p class="text-xs text-ink-muted tabular">${escHtml(item.category)} · ${formatRp(item.price)}</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-toggle-id="${escHtml(item.id)}" class="admin-toggle-btn px-2.5 py-1.5 rounded-lg border border-line text-[11px] font-medium text-ink-secondary hover:bg-surface">
+            <div class="flex items-center gap-1.5 shrink-0 pt-2.5 border-t border-line/60 sm:pt-0 sm:border-t-0">
+              <button type="button" data-toggle-id="${escHtml(item.id)}" class="admin-toggle-btn flex-1 sm:flex-none text-center px-2.5 py-1.5 rounded-lg border border-line text-[11px] font-medium text-ink-secondary hover:bg-surface whitespace-nowrap">
                 ${available ? 'Set Habis' : 'Set Ready'}
               </button>
-              <button type="button" data-edit-id="${escHtml(item.id)}" class="admin-edit-btn px-2.5 py-1.5 rounded-lg border border-line text-[11px] font-medium text-ink hover:bg-surface">
+              <button type="button" data-edit-id="${escHtml(item.id)}" class="admin-edit-btn flex-1 sm:flex-none text-center px-2.5 py-1.5 rounded-lg border border-line text-[11px] font-medium text-ink hover:bg-surface whitespace-nowrap">
                 Edit
               </button>
-              <button type="button" data-del-id="${escHtml(item.id)}" class="admin-del-btn px-2.5 py-1.5 rounded-lg border border-red-200 text-[11px] font-medium text-red-700 hover:bg-red-50">
+              <button type="button" data-del-id="${escHtml(item.id)}" class="admin-del-btn flex-1 sm:flex-none text-center px-2.5 py-1.5 rounded-lg border border-red-200 text-[11px] font-medium text-red-700 hover:bg-red-50 whitespace-nowrap">
                 Hapus
               </button>
             </div>
@@ -1967,18 +2056,37 @@
       list.querySelectorAll('.admin-del-btn').forEach(b => {
         b.addEventListener('click', async () => {
           const id = b.dataset.delId;
-          const item = MENU_ITEMS.find(i => i.id === id);
-          if (!confirm(`Hapus produk "${item ? item.name : id}" dari database?`)) return;
+          if (b.dataset.confirm !== '1') {
+            b.dataset.confirm = '1';
+            b.textContent = 'Confirm';
+            b.classList.add('bg-red-600', 'text-white', 'border-red-600');
+            b.classList.remove('text-red-700');
+            setTimeout(() => {
+              if (b.isConnected && b.dataset.confirm === '1') {
+                b.dataset.confirm = '0';
+                b.textContent = 'Hapus';
+                b.classList.remove('bg-red-600', 'text-white', 'border-red-600');
+                b.classList.add('text-red-700');
+              }
+            }, 3500);
+            return;
+          }
+          b.disabled = true;
+          b.textContent = '...';
           await adminDeleteMenuItem(id);
         });
       });
     }
 
     async function handleAdminAuthFailure(res) {
-      if (res.status === 401 || res.status === 403) {
+      if (res.status === 401) {
         saveAdminSession(null);
         updateAdminView();
         showToast('Sesi login berakhir, silakan login ulang');
+        return true;
+      }
+      if (res.status === 403) {
+        showToast('Akses ditolak (403) — periksa izin akun admin');
         return true;
       }
       return false;
@@ -2008,12 +2116,29 @@
           headers: adminHeaders({ Prefer: 'return=minimal' })
         });
         if (await handleAdminAuthFailure(res)) return;
-        if (!res.ok) throw new Error('Gagal hapus produk');
-        await syncMenuFromSupabase();
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`Gagal hapus (${res.status}) ${errTxt.slice(0, 80)}`);
+        }
+        MENU_ITEMS = MENU_ITEMS.filter(i => i.id !== id);
+        if (cart[id]) {
+          delete cart[id];
+          saveCart();
+        }
+        const uniqueCats = [...new Set(MENU_ITEMS.map(i => i.category))];
+        CATEGORIES = ['Semua', ...uniqueCats];
+        if (!CATEGORIES.includes(activeCategory)) activeCategory = 'Semua';
+        renderCategoryTabs();
+        renderMenuGrid();
+        renderPricelist();
+        renderCart();
         renderAdminMenuList();
+        lucide.createIcons();
+        observeReveals();
         showToast('Produk dihapus');
       } catch (err) {
         showToast(err.message || 'Gagal hapus produk');
+        renderAdminMenuList();
       }
     }
 
@@ -2094,7 +2219,7 @@
           body: JSON.stringify(payload)
         });
         if (await handleAdminAuthFailure(res)) return;
-        if (!res.ok) throw new Error('Pastikan tabel store_settings sudah dibuat di Supabase');
+        if (!res.ok) throw new Error('Gagal menyimpan pengaturan toko');
         applyStoreSettingsUI(payload);
         showToast('Pengaturan kontak & jam tersimpan');
       } catch (err) {
@@ -2110,20 +2235,28 @@
         const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/orders?select=*&order=created_at.desc&limit=50`, {
           headers: adminHeaders()
         });
-        if (await handleAdminAuthFailure(res)) return;
-        if (!res.ok) throw new Error('Gagal memuat pesanan');
+        if (res.status === 401) {
+          saveAdminSession(null);
+          updateAdminView();
+          showToast('Sesi login berakhir, silakan login ulang');
+          return;
+        }
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`Gagal memuat pesanan (${res.status}). ${res.status === 403 ? 'Cek policy RLS tabel orders di Supabase.' : errText.slice(0, 120)}`);
+        }
         const rows = await res.json();
         if (!Array.isArray(rows) || rows.length === 0) {
           list.innerHTML = '<p class="text-xs text-ink-muted py-6 text-center bg-white border border-line rounded-xl">Belum ada pesanan masuk.</p>';
           return;
         }
-        list.innerHTML = rows.map(o => {
+        list.innerHTML = rows.map((o, idx) => {
           const itemsText = Array.isArray(o.items)
             ? o.items.map(it => `${escHtml(it.name)} (${it.qty}x)`).join(', ')
             : '-';
           const dt = o.created_at ? new Date(o.created_at).toLocaleString('id-ID') : '';
           return `
-            <div class="bg-white border border-line rounded-xl p-3.5 space-y-2">
+            <div class="bg-white border border-line rounded-xl p-3.5 space-y-2 admin-stagger" style="--stagger-delay: ${Math.min(idx, 10) * 55}ms">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p class="font-medium text-sm text-ink">${escHtml(o.customer_name || 'Tanpa nama')} · <span class="font-normal text-xs text-ink-muted">${escHtml(o.method)}</span></p>
@@ -2157,7 +2290,17 @@
 
         list.querySelectorAll('.admin-del-order').forEach(btn => {
           btn.addEventListener('click', async () => {
-            if (!confirm('Hapus catatan pesanan ini?')) return;
+            if (btn.dataset.confirm !== '1') {
+              btn.dataset.confirm = '1';
+              btn.textContent = 'Confirm';
+              setTimeout(() => {
+                if (btn.isConnected && btn.dataset.confirm === '1') {
+                  btn.dataset.confirm = '0';
+                  btn.textContent = 'Hapus';
+                }
+              }, 3500);
+              return;
+            }
             const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/orders?id=eq.${btn.dataset.delOrder}`, {
               method: 'DELETE',
               headers: adminHeaders({ Prefer: 'return=minimal' })
@@ -2166,6 +2309,8 @@
             if (res.ok) {
               showToast('Pesanan dihapus');
               loadAdminOrders();
+            } else {
+              showToast(`Gagal hapus pesanan (${res.status})`);
             }
           });
         });
@@ -2201,6 +2346,74 @@
     document.getElementById('admin-refresh-orders')?.addEventListener('click', loadAdminOrders);
 
     syncStoreSettingsFromSupabase();
+  
+    function setMenuFormPreview(src, statusText = '') {
+      const hidden = document.getElementById('mf-img');
+      const img = document.getElementById('mf-img-preview');
+      const ph = document.getElementById('mf-img-placeholder');
+      const clearBtn = document.getElementById('mf-img-clear');
+      const status = document.getElementById('mf-img-status');
+      if (hidden) hidden.value = src || '';
+      if (src) {
+        if (img) { img.src = src; img.classList.remove('hidden'); }
+        if (ph) ph.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      } else {
+        if (img) { img.src = ''; img.classList.add('hidden'); }
+        if (ph) ph.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+      if (status && statusText) status.textContent = statusText;
+    }
+
+    function compressImageToWebP(file, maxDim = 960, quality = 0.80) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error('Format gambar tidak didukung'));
+          image.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(image.width, image.height));
+            const w = Math.max(1, Math.round(image.width * scale));
+            const h = Math.max(1, Math.round(image.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(image, 0, 0, w, h);
+            let dataUrl = canvas.toDataURL('image/webp', quality);
+            if (!dataUrl.startsWith('data:image/webp')) {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            }
+            resolve(dataUrl);
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('mf-img-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('mf-img-status');
+      if (status) status.textContent = 'Mengompres foto...';
+      try {
+        const compressed = await compressImageToWebP(file, 960, 0.80);
+        const kb = Math.round((compressed.length * 3) / 4 / 1024);
+        setMenuFormPreview(compressed, `Siap disimpan (${file.name} · ~${kb} KB)`);
+      } catch (err) {
+        if (status) status.textContent = err.message || 'Gagal memproses foto';
+        showToast('Gagal memproses foto');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('mf-img-clear')?.addEventListener('click', () => {
+      setMenuFormPreview('', 'Foto dihapus (akan pakai foto bawaan jika ada).');
+    });
   </script>
 </body>
 </html>
